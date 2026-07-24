@@ -1,0 +1,1 @@
+cmd_/home/leela/kernel_projects/char_driver/chardev.ko := ld -r  -m elf_x86_64 -z noexecstack   --build-id=sha1  -T scripts/module.lds -o /home/leela/kernel_projects/char_driver/chardev.ko /home/leela/kernel_projects/char_driver/chardev.o /home/leela/kernel_projects/char_driver/chardev.mod.o;  true
