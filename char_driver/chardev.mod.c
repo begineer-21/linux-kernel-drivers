@@ -28,8 +28,16 @@ MODULE_INFO(retpoline, "Y");
 static const struct modversion_info ____versions[]
 __used __section("__versions") = {
 	{ 0x2c635209, "module_layout" },
+	{ 0xdff7669f, "device_destroy" },
+	{ 0x3ee2b36d, "class_destroy" },
+	{ 0xcf2a881c, "device_create" },
 	{ 0x6bc3fbc0, "__unregister_chrdev" },
+	{ 0x9b0fb107, "__class_create" },
 	{ 0x8120e312, "__register_chrdev" },
+	{ 0xd0da656b, "__stack_chk_fail" },
+	{ 0x13c49cc2, "_copy_from_user" },
+	{ 0x88db9f48, "__check_object_size" },
+	{ 0x56470118, "__warn_printk" },
 	{ 0x5b8239ca, "__x86_return_thunk" },
 	{ 0x92997ed8, "_printk" },
 	{ 0xbdfb6dbb, "__fentry__" },
@@ -38,4 +46,4 @@ __used __section("__versions") = {
 MODULE_INFO(depends, "");
 
 
-MODULE_INFO(srcversion, "B163853E7AC2B92B93009ED");
+MODULE_INFO(srcversion, "F7110686E35E2213D67DEB4");
