@@ -1,0 +1,1 @@
+cmd_/home/leela/kernel_projects/platform_driver/modules.order := {   echo /home/leela/kernel_projects/platform_driver/gpio_led.ko;   echo /home/leela/kernel_projects/platform_driver/fake_device.ko; :; } | awk '!x[$$0]++' - > /home/leela/kernel_projects/platform_driver/modules.order

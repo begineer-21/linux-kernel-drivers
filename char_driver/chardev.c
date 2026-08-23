@@ -3,13 +3,15 @@
 #include<linux/fs.h>
 #include<linux/uaccess.h>
 #include<linux/device.h>
+#include<linux/cdev.h>
 
 
 MODULE_LICENSE("GPL");
 MODULE_AUTHOR("Leela");
 
 #define DEVICE_NAME "mychardev"
-static int major_number;
+static dev_t dev;
+static struct cdev my_cdev;
 static struct class* my_class;
 static struct device* my_device;
 
@@ -46,29 +48,44 @@ static struct file_operations fops = {
 
 static int __init chardev_init(void)
 {
-    major_number = register_chrdev(0, DEVICE_NAME, &fops);
-    printk(KERN_INFO "mychardev: registered with major number %d\n", major_number);
+    if (alloc_chrdev_region(&dev, 0, 1, DEVICE_NAME) < 0) {
+    printk(KERN_ERR "Failed to allocate device number\n");
+    return -1;
+     }
+
+      printk(KERN_INFO "Major = %d Minor = %d\n",
+       MAJOR(dev), MINOR(dev));
+
+     cdev_init(&my_cdev, &fops);
+
+    if (cdev_add(&my_cdev, dev, 1) < 0) {
+    printk(KERN_ERR "Failed to add cdev\n");
+    unregister_chrdev_region(dev, 1);
+    return -1;
+    } 
 
     my_class = class_create(THIS_MODULE, "mychardev_class");
     if(IS_ERR(my_class))
     {
-	    unregister_chrdev(major_number, DEVICE_NAME);
+	   cdev_del(&my_cdev);
+           unregister_chrdev_region(dev, 1);
 	   return PTR_ERR(my_class);
     }
 
-    my_device = device_create(my_class, NULL, MKDEV(major_number, 0), NULL, DEVICE_NAME);
+    my_device = device_create(my_class, NULL, dev, NULL, DEVICE_NAME);
    if (IS_ERR(my_device)) {
     class_destroy(my_class);
-    unregister_chrdev(major_number, DEVICE_NAME);
+    cdev_del(&my_cdev);
+    unregister_chrdev_region(dev, 1);
     return PTR_ERR(my_device);} 
     return 0;
 }
 
 static void __exit chardev_exit(void)
 {
-   device_destroy(my_class, MKDEV(major_number, 0));
+   device_destroy(my_class, dev);
     class_destroy(my_class);
-    unregister_chrdev(major_number, DEVICE_NAME);
+    unregister_chrdev_region(dev, 1);
     printk(KERN_INFO "mychardev: unregistered\n");
 }
 

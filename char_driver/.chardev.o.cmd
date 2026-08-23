@@ -933,6 +933,7 @@ deps_/home/leela/kernel_projects/char_driver/chardev.o := \
   include/linux/device/driver.h \
   arch/x86/include/asm/device.h \
   include/linux/pm_wakeup.h \
+  include/linux/cdev.h \
 
 /home/leela/kernel_projects/char_driver/chardev.o: $(deps_/home/leela/kernel_projects/char_driver/chardev.o)
 

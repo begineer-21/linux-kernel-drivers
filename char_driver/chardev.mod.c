@@ -31,9 +31,12 @@ __used __section("__versions") = {
 	{ 0xdff7669f, "device_destroy" },
 	{ 0x3ee2b36d, "class_destroy" },
 	{ 0xcf2a881c, "device_create" },
-	{ 0x6bc3fbc0, "__unregister_chrdev" },
+	{ 0x37ce6741, "cdev_del" },
 	{ 0x9b0fb107, "__class_create" },
-	{ 0x8120e312, "__register_chrdev" },
+	{ 0x6091b333, "unregister_chrdev_region" },
+	{ 0xabac4112, "cdev_add" },
+	{ 0x51b1c11d, "cdev_init" },
+	{ 0xe3ec2f2b, "alloc_chrdev_region" },
 	{ 0xd0da656b, "__stack_chk_fail" },
 	{ 0x13c49cc2, "_copy_from_user" },
 	{ 0x88db9f48, "__check_object_size" },
@@ -46,4 +49,4 @@ __used __section("__versions") = {
 MODULE_INFO(depends, "");
 
 
-MODULE_INFO(srcversion, "F7110686E35E2213D67DEB4");
+MODULE_INFO(srcversion, "464D1AEFA21638B009D1DD5");

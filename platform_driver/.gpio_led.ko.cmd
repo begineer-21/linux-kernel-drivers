@@ -1,0 +1,1 @@
+cmd_/home/leela/kernel_projects/platform_driver/gpio_led.ko := ld -r  -m elf_x86_64 -z noexecstack   --build-id=sha1  -T scripts/module.lds -o /home/leela/kernel_projects/platform_driver/gpio_led.ko /home/leela/kernel_projects/platform_driver/gpio_led.o /home/leela/kernel_projects/platform_driver/gpio_led.mod.o;  true

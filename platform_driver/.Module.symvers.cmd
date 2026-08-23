@@ -1,0 +1,1 @@
+cmd_/home/leela/kernel_projects/platform_driver/Module.symvers := sed 's/\.ko$$/\.o/' /home/leela/kernel_projects/platform_driver/modules.order | scripts/mod/modpost -m -a  -o /home/leela/kernel_projects/platform_driver/Module.symvers -e -i Module.symvers   -T -

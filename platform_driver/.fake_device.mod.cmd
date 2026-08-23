@@ -1,0 +1,1 @@
+cmd_/home/leela/kernel_projects/platform_driver/fake_device.mod := { echo  /home/leela/kernel_projects/platform_driver/fake_device.o;  echo; } > /home/leela/kernel_projects/platform_driver/fake_device.mod

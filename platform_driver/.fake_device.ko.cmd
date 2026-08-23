@@ -1,0 +1,1 @@
+cmd_/home/leela/kernel_projects/platform_driver/fake_device.ko := ld -r  -m elf_x86_64 -z noexecstack   --build-id=sha1  -T scripts/module.lds -o /home/leela/kernel_projects/platform_driver/fake_device.ko /home/leela/kernel_projects/platform_driver/fake_device.o /home/leela/kernel_projects/platform_driver/fake_device.mod.o;  true
