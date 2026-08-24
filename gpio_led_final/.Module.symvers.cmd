@@ -1,0 +1,1 @@
+cmd_/home/leela/kernel_projects/gpio_led_final/Module.symvers := sed 's/ko$$/o/' /home/leela/kernel_projects/gpio_led_final/modules.order | scripts/mod/modpost -m -a   -o /home/leela/kernel_projects/gpio_led_final/Module.symvers -e -i Module.symvers   -T -

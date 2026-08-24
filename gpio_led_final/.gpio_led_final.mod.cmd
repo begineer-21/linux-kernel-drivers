@@ -1,0 +1,1 @@
+cmd_/home/leela/kernel_projects/gpio_led_final/gpio_led_final.mod := { echo  /home/leela/kernel_projects/gpio_led_final/gpio_led_final.o;  echo; } > /home/leela/kernel_projects/gpio_led_final/gpio_led_final.mod

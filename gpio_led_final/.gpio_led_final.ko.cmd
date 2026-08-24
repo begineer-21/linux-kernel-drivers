@@ -1,0 +1,1 @@
+cmd_/home/leela/kernel_projects/gpio_led_final/gpio_led_final.ko := arm-poky-linux-gnueabi-ld -r  -EL  --build-id=sha1  -T scripts/module.lds -o /home/leela/kernel_projects/gpio_led_final/gpio_led_final.ko /home/leela/kernel_projects/gpio_led_final/gpio_led_final.o /home/leela/kernel_projects/gpio_led_final/gpio_led_final.mod.o;  true
